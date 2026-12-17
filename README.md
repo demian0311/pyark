@@ -60,6 +60,8 @@ just test
 uv add some-package-not-in-the-manifest   # fails fast: not in the store
 ```
 
+Working projects to run or copy are in [`examples/`](examples/).
+
 To add a library: put its name in `manifest/packages.txt`, then `pyark harvest wheels` while online. The harvest is incremental and skips files it already has.
 
 To add a CLI tool: `manifest/tools.txt` for Python tools (installed with `uv tool`), `manifest/arch.txt` for pacman packages.
@@ -75,6 +77,7 @@ To move to a newer Python: change the single line in `manifest/python.txt`, then
 | `install/*.sh` | one script per target, run offline |
 | `manifest/*.txt` | what to fetch: packages, tools, Arch packages, Python versions, docs |
 | `templates/project/` | the copier template behind `pyark new` |
+| `examples/` | working projects to run or copy, such as `ai-fun` (Python with a local Gemma model) |
 | `nvim/` | the LazyVim layer `pyark install nvim` copies into `~/.config/nvim` |
 | `site/` | mkdocs source of the local docs site |
 | `lib/common.sh` | shared shell: paths, logging, manifest reader, uv bootstrap |

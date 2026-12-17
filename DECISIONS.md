@@ -68,3 +68,9 @@ Dated. Append, never rewrite. Agent-facing.
 - Harvest strips `data-pagefind-body` from mirrored pages: Pro Git ships it, and its presence anywhere makes pagefind index only marked pages (first index: 102 of 23,334).
 - (Superseded 2026-10-24: the search box moved to the home page, which takes `?find=<query>`; `/find/` is gone.) Search page is `/find/`, not `/search/` (mkdocs owns that directory for its own index); deep link `?find=<query>` because Material's search grabs `?q=`.
 - Verified headless 2026-10-17: "dataframe join" → pandas DataFrame, "pathlib glob" → Python pathlib, "git rebase" → Pro Git Rebasing, "sqlite pragma journal_mode" → SQLite keyword index. First query ~5 s (wasm and chunk load).
+
+## 2026-12-17 — examples/
+
+- `examples/` holds whole projects, run in place with `uv run`. First one: `ai-fun`, moved here with its history from a local-only repo (git subtree).
+- No `uv.lock` in an example: it records the absolute path of this machine's wheelhouse, so it breaks on any other machine.
+- The local model itself (Ollama, Gemma) is still not harvested or installed by pyark. Planned as an optional part: issues 1 to 4.

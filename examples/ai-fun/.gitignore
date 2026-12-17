@@ -8,3 +8,6 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Holds this machine's pyark store path. uv writes it again on the first run.
+uv.lock
