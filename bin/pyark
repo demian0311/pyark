@@ -2,12 +2,13 @@
 # pyark — an offline-capable Python dev world for Omarchy.
 #   pyark harvest [arch|python|wheels|nvim|docs|all]   run online: fill the store
 #   pyark install [arch|python|nvim|site|all]          run offline: build from the store
+#   pyark harvest ai, pyark install ai                 optional: a local AI model (not in 'all')
 #   pyark serve                                        docs site on localhost:$PYARK_SITE_PORT
 #   pyark new <name>                                   new project from templates/
 #   pyark doctor                                       what the store holds and how old it is
 source "$(dirname "$(readlink -f "$0")")/../lib/common.sh"
 
-usage() { sed -n '2,8p' "$0" >&2; exit 2; }
+usage() { sed -n '2,9p' "$0" >&2; exit 2; }
 
 run_group() { # run_group <harvest|install> <target> <all-targets...>
   local kind=$1 target=$2; shift 2

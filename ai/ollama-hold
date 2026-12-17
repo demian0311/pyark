@@ -1,0 +1,17 @@
+#!/bin/bash
+# Starts Ollama and keeps it running until a process exits: ollama-hold [pid]
+# Without a pid, that is the terminal you type it in. Pi and ai-fun call it with their own pid.
+# The holder unit Wants= the server, which has StopWhenUnneeded=yes, so the last holder to exit stops it.
+set -euo pipefail
+pid=${1:-$PPID}
+holder=ollama-hold-$pid.service
+systemctl --user is-active --quiet "$holder" ||
+  systemd-run --user --quiet --collect --unit="$holder" --property=Wants=ollama.service \
+    tail --pid="$pid" -f /dev/null
+systemctl --user start ollama.service
+for _ in {1..60}; do
+  curl -sf -o /dev/null http://127.0.0.1:11434/api/version && exit 0
+  sleep 0.25
+done
+echo "Ollama did not answer in 15 seconds. See: journalctl --user -u ollama" >&2
+exit 1

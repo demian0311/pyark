@@ -1,0 +1,18 @@
+[Unit]
+Description=Ollama, only while something uses it (loopback only)
+# No [Install]: ollama-hold starts it, and it stops when the last holder exits.
+StopWhenUnneeded=yes
+
+[Service]
+ExecStart=/usr/bin/ollama serve
+Environment=OLLAMA_HOST=127.0.0.1:11434
+Environment=OLLAMA_CONTEXT_LENGTH=16384
+Environment=OLLAMA_NUM_PARALLEL=1
+Environment=OLLAMA_MAX_LOADED_MODELS=1
+Environment=OLLAMA_KEEP_ALIVE=10m
+Environment=OLLAMA_NO_CLOUD=1
+Restart=on-failure
+RestartSec=10
+Nice=10
+MemoryMax=80%
+MemorySwapMax=1G

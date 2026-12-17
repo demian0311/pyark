@@ -27,6 +27,19 @@ for part in arch python wheels nvim docs; do
 done
 
 echo
+echo "local AI (optional, manifest/ai.txt)"
+if [ ! -f "$PYARK_STORE/ai/HARVESTED" ] && ! pacman -Q ollama >/dev/null 2>&1; then
+  meh "not set up — to add it: pyark harvest ai, then pyark install ai"
+else
+  [ -f "$PYARK_STORE/ai/HARVESTED" ] && ok "store: $(du -sh "$PYARK_STORE/ai" | cut -f1), $(age "$PYARK_STORE/ai")" || meh "store: empty — run: pyark harvest ai"
+  v=$(pacman -Q ollama 2>/dev/null | awk '{print $2}') && ok "ollama $v" || meh "ollama not installed — run: pyark install ai"
+  [ -x "$HOME/.local/bin/ollama-hold" ] && ok "ollama-hold" || meh "ollama-hold missing — run: pyark install ai"
+  for m in $(manifest ai); do
+    [ -f "$HOME/.ollama/models/$(model_manifest "$m")" ] && ok "$m" || meh "$m not installed — run: pyark install ai"
+  done
+fi
+
+echo
 echo "arch packages (manifest/arch.txt)"
 for p in $(manifest arch); do
   v=$(pacman -Q "$p" 2>/dev/null | awk '{print $2}') && ok "$p $v" || bad "$p not installed — run: pyark install arch"

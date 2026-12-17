@@ -29,7 +29,7 @@ def is_running() -> bool:
 
 def ensure_running(wait: float = 30) -> None:
     """Return when Ollama answers. It stops with this script, unless something else uses it."""
-    # On eagle, ollama-hold (dotfiles/eagle/llm) shares one server between pi and scripts.
+    # ollama-hold (from `pyark install ai`) shares one server between pi and scripts.
     # Call it even if Ollama is up, so that closing pi does not stop it under this script.
     hold = shutil.which("ollama-hold")
     if hold and not os.environ.get("OLLAMA_HOST"):

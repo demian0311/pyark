@@ -1,0 +1,4 @@
+# pyark manifest/ai.txt — Ollama models for the optional local AI part (pyark harvest ai).
+# One name:tag per line, from https://ollama.com/library. Not part of `pyark harvest all`.
+# gemma4:e2b-it-qat: 4.3 GB download, about 5 GB of memory in use, text and images, tools, thinking.
+gemma4:e2b-it-qat

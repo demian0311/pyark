@@ -56,3 +56,24 @@ install_nvim_layer() {
   cp "$PYARK_ROOT"/nvim/lua/plugins/pyark-*.lua "$NVIM_CONFIG/lua/plugins/"
   log "nvim: layer in $NVIM_CONFIG/lua/plugins: $(ls "$PYARK_ROOT"/nvim/lua/plugins | paste -sd' ')"
 }
+
+# model_manifest <name:tag>  → path of a model's manifest inside an Ollama models directory
+model_manifest() { printf 'manifests/registry.ollama.ai/library/%s/%s' "${1%%:*}" "${1#*:}"; }
+
+# copy_model <name:tag> <from> <to>  → copies one model between Ollama models directories.
+# Each file is checked against the sha256 in its name. The manifest goes last, so a model
+# that is listed is complete. On btrfs the copy shares disk blocks and takes no extra space.
+copy_model() {
+  local rel digest blob; rel=$(model_manifest "$1")
+  [ -f "$2/$rel" ] || return 1
+  mkdir -p "$3/blobs" "$3/$(dirname "$rel")"
+  while read -r digest; do
+    blob=blobs/sha256-$digest
+    [ -f "$3/$blob" ] && continue
+    [ -f "$2/$blob" ] || { warn "ai: $2 lacks a file of $1"; return 1; }
+    cp --reflink=auto "$2/$blob" "$3/$blob.pyark"
+    echo "$digest  $3/$blob.pyark" | sha256sum -c --status || { rm "$3/$blob.pyark"; die "ai: damaged file: $2/$blob"; }
+    mv "$3/$blob.pyark" "$3/$blob"
+  done < <(grep -oE 'sha256:[0-9a-f]{64}' "$2/$rel" | cut -d: -f2 | sort -u)
+  cmp -s "$2/$rel" "$3/$rel" || cp "$2/$rel" "$3/$rel"
+}

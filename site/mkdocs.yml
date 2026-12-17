@@ -27,6 +27,7 @@ nav:
   - Start a project: start-a-project.md
   - Add a library or tool: add-a-library.md
   - Working offline: offline.md
+  - Local AI: local-ai.md
   - Tools: tools.md
   - Editor (nvim): nvim.md
 plugins: [search]

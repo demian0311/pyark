@@ -41,6 +41,13 @@ pyark doctor             # every line should be a green tick
 
 If `pyark install python` ran before `pyark install arch`, it left a `uv` symlink in `~/.local/bin`. `pyark doctor` tells you to remove it once the package is installed.
 
+**Optional: a local AI model.** This installs [Ollama](https://ollama.com) and Gemma, a small language model, and runs them only while something uses them. It adds about 4.4 GB to the store.
+
+```bash
+pyark harvest ai         # online
+pyark install ai         # online or offline; asks for your password
+```
+
 ### Bringing the store instead of harvesting
 
 The store is a plain directory at `~/code/pyark/store`, gitignored. To set up a machine that will never be online, harvest on a connected one and copy the directory:
@@ -77,6 +84,7 @@ To move to a newer Python: change the single line in `manifest/python.txt`, then
 | `install/*.sh` | one script per target, run offline |
 | `manifest/*.txt` | what to fetch: packages, tools, Arch packages, Python versions, docs |
 | `templates/project/` | the copier template behind `pyark new` |
+| `ai/` | the Ollama service and `ollama-hold`, which runs it only while something uses it |
 | `examples/` | working projects to run or copy, such as `ai-fun` (Python with a local Gemma model) |
 | `nvim/` | the LazyVim layer `pyark install nvim` copies into `~/.config/nvim` |
 | `site/` | mkdocs source of the local docs site |

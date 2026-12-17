@@ -43,5 +43,5 @@ gemma.ask_with_tools("What is 1234 + 5678?", [add])
 - `AI_FUN_MODEL`: the model to use. The default is the first installed Gemma.
 - `OLLAMA_HOST`: the server address. The default is `127.0.0.1:11434`.
 
-On eagle, `ollama-hold` (from `dotfiles/eagle/llm`) starts Ollama. Its log is `journalctl --user -u ollama`.
+If `pyark install ai` has been run, `ollama-hold` starts Ollama. Its log is `journalctl --user -u ollama`.
 On other machines the script runs `ollama serve`, and the log is `~/.cache/ai-fun/ollama.log`.

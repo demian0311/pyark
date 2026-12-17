@@ -22,7 +22,7 @@ Dated. Append, never rewrite. Agent-facing.
 - Rejected by Demian: PEPs, Python Module of the Week, Exercism track. Rejected by size: Stack Overflow dump, Wikipedia.
 - Harvested texts stay in `store/`, never in the repo; several are CC BY-NC, fine for local use, not for redistribution.
 - Site front page links `python -m pydoc -p <port>` (docstrings of everything installed) as a second search, zero harvest cost.
-- Local coding model: out of scope for pyark; possible separate add-on.
+- (Superseded 2026-12-17: now an optional part, `pyark install ai`.) Local coding model: out of scope for pyark; possible separate add-on.
 
 ## 2026-10-17 — docs harvest and site
 
@@ -73,4 +73,11 @@ Dated. Append, never rewrite. Agent-facing.
 
 - `examples/` holds whole projects, run in place with `uv run`. First one: `ai-fun`, moved here with its history from a local-only repo (git subtree).
 - No `uv.lock` in an example: it records the absolute path of this machine's wheelhouse, so it breaks on any other machine.
-- The local model itself (Ollama, Gemma) is still not harvested or installed by pyark. Planned as an optional part: issues 1 to 4.
+
+## 2026-12-17 — optional local AI (`pyark harvest ai`, `pyark install ai`)
+
+- Optional: in neither `all`, because the model is 4.3 GB and needs about 5 GB of memory. `ollama` is not in `manifest/arch.txt`, or `install arch` would put it on every machine.
+- Ollama over llama.cpp's `llama-server`: same speed on eagle (12.2 and 12.8 tokens a second), and most tools and examples expect it.
+- Runs on demand: `ollama-hold <pid>` starts a holder unit that Wants= the user service, which has `StopWhenUnneeded=yes`. The package's system service runs all the time, so it stays off.
+- `store/ai/models` is a plain Ollama models directory (`blobs/`, `manifests/`). Copying a model's files is enough; Ollama needs no pull. Each file is checked against the sha256 in its name.
+- `MemoryMax=80%`, not a fixed size, so the unit fits any machine.
