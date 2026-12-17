@@ -2,12 +2,11 @@
 -- ~/.config/nvim/lua/plugins/. Everything works offline: ruff and ty are the language
 -- servers and come from PATH (pacman packages in the pyark store), debugpy comes from
 -- `uv tool`, plugins and treesitter parsers are restored from the store. Mason installs nothing.
-vim.g.lazyvim_python_lsp = "ty"
-vim.g.lazyvim_python_ruff = "ruff"
+-- The lang.python extra itself is registered in lazyvim.json, and its vim.g settings are in
+-- lua/config/options.lua; `install_nvim_layer` writes both. Do not import the extra here: it
+-- would load after the user's plugins, and LazyVim warns about the import order.
 
 return {
-  { import = "lazyvim.plugins.extras.lang.python" },
-
   -- Servers from PATH, never from Mason.
   {
     "neovim/nvim-lspconfig",

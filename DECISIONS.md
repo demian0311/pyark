@@ -81,3 +81,8 @@ Dated. Append, never rewrite. Agent-facing.
 - Runs on demand: `ollama-hold <pid>` starts a holder unit that Wants= the user service, which has `StopWhenUnneeded=yes`. The package's system service runs all the time, so it stays off.
 - `store/ai/models` is a plain Ollama models directory (`blobs/`, `manifests/`). Copying a model's files is enough; Ollama needs no pull. Each file is checked against the sha256 in its name.
 - `MemoryMax=80%`, not a fixed size, so the unit fits any machine.
+
+## 2026-12-17 — nvim layer registers its extra in lazyvim.json
+
+- Supersedes the import in the 2026-10-17 nvim entry. An import inside `lua/plugins/` loads `lang.python` after the user's plugins, so LazyVim warns about the order (issue #5) and the extra can override the user's specs.
+- `install_nvim_layer` adds the extra to `lazyvim.json` and the two `vim.g.lazyvim_python_*` settings to `lua/config/options.lua`. The extra now loads before `pyark-python.lua`; set there, the settings come too late and pyright is enabled instead of ty. Values the user already set are kept.

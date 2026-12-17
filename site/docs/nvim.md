@@ -4,7 +4,12 @@ icon: material/file-code-outline
 
 # Editor (nvim)
 
-Omarchy ships LazyVim. `pyark install nvim` adds one file to it, `lua/plugins/pyark-python.lua`, and restores plugins and parsers from the store. Your own plugins, keymaps and theme are untouched.
+Omarchy ships LazyVim. `pyark install nvim` adds one file to it, `lua/plugins/pyark-python.lua`, and restores plugins and parsers from the store. It also makes two small additions to files you already have:
+
+- `lazyvim.json` lists LazyVim's Python extra, the same as if you enable it in `:LazyExtras`.
+- `lua/config/options.lua` selects `ty` and `ruff` for that extra. If you already set these options, your values stay.
+
+Your own plugins, keymaps and theme are untouched.
 
 ## :material-language-python: What you get in a `.py` buffer
 

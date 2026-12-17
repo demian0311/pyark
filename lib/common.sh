@@ -46,7 +46,10 @@ ensure_uv() {
   fi
 }
 
-# install_nvim_layer → copies nvim/lua/plugins/pyark-*.lua into the live LazyVim config.
+# install_nvim_layer → copies nvim/lua/plugins/pyark-*.lua into the live LazyVim config, and
+# registers LazyVim's Python extra in lazyvim.json with its vim.g settings in options.lua.
+# An import inside lua/plugins/ loads the extra after the user's plugins, and LazyVim warns.
+# The extra loads before lua/plugins/, so its vim.g settings only work from options.lua.
 # Used by both harvest/nvim.sh (lazy must know the extra's plugins to fetch them) and install/nvim.sh.
 NVIM_CONFIG="${NVIM_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}/nvim}"
 NVIM_DATA="${NVIM_DATA:-${XDG_DATA_HOME:-$HOME/.local/share}/nvim}"
@@ -54,6 +57,29 @@ install_nvim_layer() {
   [ -f "$NVIM_CONFIG/lua/config/lazy.lua" ] || die "nvim: $NVIM_CONFIG is not a LazyVim config (Omarchy ships one)"
   mkdir -p "$NVIM_CONFIG/lua/plugins"
   cp "$PYARK_ROOT"/nvim/lua/plugins/pyark-*.lua "$NVIM_CONFIG/lua/plugins/"
+  python3 - "$NVIM_CONFIG" <<'PY'
+import json, pathlib, re, sys
+config = pathlib.Path(sys.argv[1])
+
+options = config / "lua/config/options.lua"
+text = options.read_text() if options.exists() else ""
+settings = {"lazyvim_python_lsp": "ty", "lazyvim_python_ruff": "ruff"}
+missing = [f'vim.g.{k} = "{v}"' for k, v in settings.items()
+           if not re.search(rf"^\s*vim\.g\.{k}\s*=", text, re.M)]   # the user's own value wins
+if missing:
+    if text and not text.endswith("\n"):
+        text += "\n"
+    text += "\n-- pyark: read by LazyVim's lang.python extra, which loads before lua/plugins/\n"
+    options.write_text(text + "\n".join(missing) + "\n")
+
+path = config / "lazyvim.json"
+# A file without a version is migrated from v0, which mangles the names of the extras.
+data = json.loads(path.read_text()) if path.exists() else {"install_version": 8, "version": 8}
+extra = "lazyvim.plugins.extras.lang.python"
+if extra not in data.get("extras", []):
+    data["extras"] = sorted([*data.get("extras", []), extra])
+    path.write_text(json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n")
+PY
   log "nvim: layer in $NVIM_CONFIG/lua/plugins: $(ls "$PYARK_ROOT"/nvim/lua/plugins | paste -sd' ')"
 }
 

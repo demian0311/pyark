@@ -3,7 +3,7 @@
 # (to the lockfile; existing plugins are not updated), install the treesitter parsers, then
 # copy plugins, parsers, Mason packages and the lockfile into store/nvim.
 source "$(dirname "$0")/../lib/common.sh"
-need nvim rsync
+need nvim rsync python3
 install_nvim_layer
 
 log "nvim: lazy restore (fetches plugins missing from $NVIM_DATA/lazy)"
