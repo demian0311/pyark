@@ -1,7 +1,8 @@
 # ai-fun
 
 Write Python against a local Gemma model on [Ollama](https://ollama.com) (a program that runs
-language models on your own machine). Ollama starts by itself if it is not running.
+language models on your own machine). Ollama starts by itself if it is not running,
+and stops when the script ends if nothing else uses it.
 It uses the official `ollama` client library, which uv gets from the pyark wheel store.
 
 ```sh
@@ -42,5 +43,5 @@ gemma.ask_with_tools("What is 1234 + 5678?", [add])
 - `AI_FUN_MODEL`: the model to use. The default is the first installed Gemma.
 - `OLLAMA_HOST`: the server address. The default is `127.0.0.1:11434`.
 
-Ollama keeps running after the script ends. The start message gives the command to stop it.
-Its log is `~/.cache/ai-fun/ollama.log`.
+On eagle, `ollama-hold` (from `dotfiles/eagle/llm`) starts Ollama. Its log is `journalctl --user -u ollama`.
+On other machines the script runs `ollama serve`, and the log is `~/.cache/ai-fun/ollama.log`.
