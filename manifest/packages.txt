@@ -76,3 +76,6 @@ pagefind[bin]
 
 # Notebooks
 marimo
+
+# Local AI (client library only: the Ollama program itself is not harvested)
+ollama
