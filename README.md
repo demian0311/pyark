@@ -32,11 +32,17 @@ pyark harvest            # arch + python + wheels (+ nvim + docs once they exist
 **Online or offline**, build the machine from the store:
 
 ```bash
+pyark install            # everything below, in order; asks for your password once, for pacman
+pyark doctor             # every line should be a green tick
+```
+
+Each step also runs on its own:
+
+```bash
 pyark install arch       # asks for your password: pacman -U of the stored packages
 pyark install python     # writes ~/.config/uv/uv.toml, installs Pythons and tools
-pyark install nvim       # adds the Python layer to LazyVim, restores plugins from the store
+pyark install nvim       # adds the Python layer to LazyVim, restores plugins from the store; runs the arch step if ty or ruff is missing
 pyark install site       # builds the docs site; `pyark serve` serves it on localhost:8800 and opens the browser (PYARK_NO_OPEN=1 skips)
-pyark doctor             # every line should be a green tick
 ```
 
 If `pyark install python` ran before `pyark install arch`, it left a `uv` symlink in `~/.local/bin`. `pyark doctor` tells you to remove it once the package is installed.

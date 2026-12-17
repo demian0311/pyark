@@ -86,3 +86,4 @@ Dated. Append, never rewrite. Agent-facing.
 
 - Supersedes the import in the 2026-10-17 nvim entry. An import inside `lua/plugins/` loads `lang.python` after the user's plugins, so LazyVim warns about the order (issue #5) and the extra can override the user's specs.
 - `install_nvim_layer` adds the extra to `lazyvim.json` and the two `vim.g.lazyvim_python_*` settings to `lua/config/options.lua`. The extra now loads before `pyark-python.lua`; set there, the settings come too late and pyright is enabled instead of ty. Values the user already set are kept.
+- `install/nvim.sh` runs `install/arch.sh` when `ty` or `ruff` is not on PATH (issue #6). If that fails, it still places the editor files, then exits with an error that names the missing step. README leads with plain `pyark install`.

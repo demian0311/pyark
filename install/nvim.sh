@@ -2,10 +2,18 @@
 # Apply the Python layer and restore plugins, parsers and Mason packages from store/nvim.
 # Nothing is downloaded. The user's own plugins and settings are left alone: rsync adds and
 # updates, never deletes, and the lockfile is merged (store entries win for plugins it holds).
+# ty and ruff, the language servers, are pacman packages: if one is missing, install/arch.sh runs.
 source "$(dirname "$0")/../lib/common.sh"
 need nvim rsync python3
 dir="$PYARK_STORE/nvim"
 [ -d "$dir/lazy" ] || die "nvim: store/nvim is empty — run: pyark harvest nvim"
+
+have_servers() { command -v ty >/dev/null && command -v ruff >/dev/null; }
+if ! have_servers; then
+  log "nvim: ty or ruff is missing — installing the Arch packages first"
+  bash "$PYARK_ROOT/install/arch.sh" || warn "nvim: the Arch packages were not installed; continuing with the editor files"
+fi
+
 install_nvim_layer
 
 mkdir -p "$NVIM_DATA"
@@ -29,4 +37,8 @@ fi
 
 log "nvim: lazy restore from local clones"
 nvim --headless "+Lazy! restore" +qa 2>&1 | grep -vE '^\s*$' | tail -3 || true
-log "nvim: done — open a .py file; :LspInfo should list ty and ruff"
+if have_servers; then
+  log "nvim: done — open a .py file; :LspInfo should list ty and ruff"
+else
+  die "nvim: editor files are in place, but ty or ruff is missing — run: pyark install arch"
+fi

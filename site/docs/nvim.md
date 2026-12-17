@@ -21,7 +21,7 @@ Your own plugins, keymaps and theme are untouched.
 | pick a virtualenv | venv-selector, `<leader>cv` |
 | debugging | `debugpy-adapter` is on PATH from `uv tool`; enable LazyVim's `dap.core` extra with `:LazyExtras` to use it |
 
-`:LspInfo` in a Python file lists `ruff` and `ty`. If it lists nothing, the two binaries are missing: run `pyark install arch`.
+`:LspInfo` in a Python file lists `ruff` and `ty`. `pyark install nvim` installs both if they are missing, and asks for your password to do it. If the list is empty, run `pyark install arch`.
 
 ## :material-keyboard-outline: Keys for Python work
 
