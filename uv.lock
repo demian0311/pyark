@@ -1,0 +1,144 @@
+version = 1
+revision = 5
+requires-python = ">=3.12"
+
+[[package]]
+name = "ai-fun"
+version = "0.1.0"
+source = { editable = "." }
+dependencies = [
+    { name = "ollama" },
+    { name = "pydantic" },
+]
+
+[package.metadata]
+requires-dist = [
+    { name = "ollama", specifier = ">=0.6.5" },
+    { name = "pydantic", specifier = ">=2.14.4" },
+]
+
+[[package]]
+name = "annotated-types"
+version = "0.8.0"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/annotated_types-0.8.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "anyio"
+version = "4.16.0"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "idna" },
+    { name = "typing-extensions", marker = "python_full_version < '3.15'" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/anyio-4.16.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "certifi"
+version = "2026.11.20"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/certifi-2026.11.20-py3-none-any.whl" },
+]
+
+[[package]]
+name = "h11"
+version = "0.16.0"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/h11-0.16.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "httpcore"
+version = "1.0.9"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "certifi" },
+    { name = "h11" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/httpcore-1.0.9-py3-none-any.whl" },
+]
+
+[[package]]
+name = "httpx"
+version = "0.29.0"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "anyio" },
+    { name = "certifi" },
+    { name = "httpcore" },
+    { name = "idna" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/httpx-0.29.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "idna"
+version = "3.22"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/idna-3.22-py3-none-any.whl" },
+]
+
+[[package]]
+name = "ollama"
+version = "0.6.5"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "httpx" },
+    { name = "pydantic" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/ollama-0.6.5-py3-none-any.whl" },
+]
+
+[[package]]
+name = "pydantic"
+version = "2.14.4"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "annotated-types" },
+    { name = "pydantic-core" },
+    { name = "typing-extensions" },
+    { name = "typing-inspection" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/pydantic-2.14.4-py3-none-any.whl" },
+]
+
+[[package]]
+name = "pydantic-core"
+version = "2.50.5"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/pydantic_core-2.50.5-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl" },
+]
+
+[[package]]
+name = "typing-extensions"
+version = "4.16.0"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/typing_extensions-4.16.0-py3-none-any.whl" },
+]
+
+[[package]]
+name = "typing-inspection"
+version = "0.4.5"
+source = { registry = "/home/demian/code/pyark/store/wheels" }
+dependencies = [
+    { name = "typing-extensions" },
+]
+wheels = [
+    { path = "/home/demian/code/pyark/store/wheels/typing_inspection-0.4.5-py3-none-any.whl" },
+]
