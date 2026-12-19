@@ -4,12 +4,12 @@ icon: material/robot-outline
 
 # Local AI
 
-A small language model, Gemma, that runs on this machine with no cloud service. This part is optional: the other `pyark` commands do not install it. It needs about 8 GB of disk for the store and the model together (less on btrfs, which shares the copy), and about 5 GB of free memory.
+A small language model, Gemma, that runs on this machine with no cloud service. This part is optional: the other `pyark` commands do not install it. It needs about 12 GB of disk for the store and the model together (about 6 GB on btrfs, which shares the copy), and about 6 GB of free memory.
 
 ## :material-download-outline: Set it up
 
 ```bash
-pyark harvest ai     # online: Ollama (the program that runs the model) and Gemma, 4.3 GB
+pyark harvest ai     # online: Ollama (the program that runs the model) and Gemma, 6.1 GB
 pyark install ai     # online or offline; asks for your password to install Ollama
 ```
 
@@ -29,7 +29,7 @@ In your own project, run `uv add ollama` and start the server with `ollama-hold`
 
 ```bash
 ollama-hold
-ollama run gemma4:e2b-it-qat
+ollama run gemma4:e4b-it-qat
 systemctl --user list-units 'ollama-hold-*'   # what is keeping it on
 journalctl --user -u ollama -n 50             # its log
 ```
@@ -38,7 +38,7 @@ Do not enable the system-wide `ollama` service that comes with the package. It w
 
 ## :material-scale-balance: What to expect
 
-About 12 tokens (word pieces) a second on a 2017 laptop with a 2-core i5. Good for small functions, short text and simple questions. Structured output has the right shape, but check the values.
+About 4 tokens (word pieces) a second on a 2017 laptop with a 2-core i5, so a short answer takes 30 seconds to a minute. Good for fixing a small function, explaining an error, short text and simple questions. Structured output has the right shape, but check the values.
 
 ## :material-swap-horizontal: Use another model
 

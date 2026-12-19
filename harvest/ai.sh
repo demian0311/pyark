@@ -39,6 +39,12 @@ while read -r m; do
   log "ai: pulling $m (only what is missing or changed)"
   HOME="$tmp" "$tmp/usr/bin/ollama" pull "$m" </dev/null
 done < <(manifest ai)
+# Drop models that manifest/ai.txt no longer lists, so a swapped model does not stay in the store.
+HOME="$tmp" "$tmp/usr/bin/ollama" list | awk 'NR > 1 { print $1 }' | while read -r m; do
+  manifest ai | grep -qxF "$m" && continue
+  log "ai: removing $m (no longer in manifest/ai.txt)"
+  HOME="$tmp" "$tmp/usr/bin/ollama" rm "$m" </dev/null >/dev/null
+done
 
 stamp "$dir"
 log "ai: $(manifest ai | wc -l) model(s) and Ollama in store ($(du -sh "$dir" | cut -f1))"

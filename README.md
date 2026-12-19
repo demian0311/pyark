@@ -47,7 +47,7 @@ pyark install site       # builds the docs site; `pyark serve` serves it on loca
 
 If `pyark install python` ran before `pyark install arch`, it left a `uv` symlink in `~/.local/bin`. `pyark doctor` tells you to remove it once the package is installed.
 
-**Optional: a local AI model.** This installs [Ollama](https://ollama.com) and Gemma, a small language model, and runs them only while something uses them. It adds about 4.4 GB to the store.
+**Optional: a local AI model.** This installs [Ollama](https://ollama.com) and Gemma, a small language model, and runs them only while something uses them. It adds about 6.2 GB to the store.
 
 ```bash
 pyark harvest ai         # online
